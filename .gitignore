@@ -1,0 +1,9 @@
+# Claude Code settings
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Accidentally created files
+nul
