@@ -1,31 +1,41 @@
-// Load saved API key when page opens
+// Load saved API key and typography theme when page opens
 document.addEventListener('DOMContentLoaded', function() {
-    chrome.storage.sync.get(['wordnikApiKey'], function(result) {
+    chrome.storage.sync.get(['wordnikApiKey', 'typographyTheme'], function(result) {
         if (chrome.runtime.lastError) {
-            console.error('Error loading API key:', chrome.runtime.lastError);
+            console.error('Error loading settings:', chrome.runtime.lastError);
             return;
         }
         if (result.wordnikApiKey) {
             document.getElementById('apiKey').value = result.wordnikApiKey;
         }
+        if (result.typographyTheme) {
+            document.getElementById('typographyTheme').value = result.typographyTheme;
+        } else {
+            // Set default theme
+            document.getElementById('typographyTheme').value = 'monospace';
+        }
     });
 });
 
-// Save API key when button clicked
+// Save API key and typography theme when button clicked
 document.getElementById('saveButton').addEventListener('click', function() {
     const apiKey = document.getElementById('apiKey').value.trim();
+    const typographyTheme = document.getElementById('typographyTheme').value;
 
     if (!apiKey) {
         showStatus('Please enter an API key', false);
         return;
     }
 
-    chrome.storage.sync.set({ wordnikApiKey: apiKey }, function() {
+    chrome.storage.sync.set({
+        wordnikApiKey: apiKey,
+        typographyTheme: typographyTheme
+    }, function() {
         if (chrome.runtime.lastError) {
-            showStatus('Error saving API key: ' + chrome.runtime.lastError.message, false);
+            showStatus('Error saving settings: ' + chrome.runtime.lastError.message, false);
             return;
         }
-        showStatus('API key saved successfully!', true);
+        showStatus('Settings saved successfully!', true);
     });
 });
 
