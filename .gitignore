@@ -7,3 +7,6 @@ Thumbs.db
 
 # Accidentally created files
 nul
+
+# Git worktrees
+.worktrees/
